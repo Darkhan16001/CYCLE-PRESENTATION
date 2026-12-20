@@ -1,0 +1,2722 @@
+<!doctype html>
+<html lang="kk"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Циклмен қосымша құру</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b192b;color:#f4f8ff;font-family:Arial,"Segoe UI",sans-serif;min-height:100dvh;display:flex;flex-direction:column}header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 5%;background:#11243b}header{font-weight:bold;color:#a9d9ff}.track{height:5px;background:#294561}#bar{height:100%;background:#38bdf8;transition:width .2s}main{flex:1;display:flex;align-items:center;justify-content:center;padding:32px 5%}.slide{display:none;width:100%;max-width:1200px}.slide.active{display:block}h1{font-size:clamp(32px,4.6vw,66px);color:#63c9ff;line-height:1.15;margin:0 0 22px}h2{font-size:clamp(24px,3vw,40px);color:#65e4d2;margin:0 0 12px}p,li{font-size:clamp(20px,2.4vw,32px);line-height:1.45;margin:12px 0}strong{color:#65e4d2}.center{text-align:center}.icon{color:#65e4d2;font-size:100px;line-height:1.1;margin:0 0 20px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.panel{border:1px solid #355168;background:#142941;border-radius:18px;padding:24px;min-width:0}pre{font:clamp(16px,2vw,28px)/1.6 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#071324;color:#a7f3d0;border-radius:12px;padding:18px;margin:0}.note{margin-top:24px;padding:16px 24px;border-left:5px solid #65e4d2;background:#11343e;border-radius:10px}footer{justify-content:center;flex-wrap:wrap}button{border:0;border-radius:10px;background:#1674b8;color:white;font:700 17px Arial,sans-serif;padding:13px 22px;cursor:pointer}button:disabled{opacity:.4;cursor:default}input{background:#071324;color:white;border:1px solid #56718b;border-radius:10px;padding:12px;font-size:23px;width:150px}#output{margin-top:16px}@media(max-width:720px){.grid{grid-template-columns:1fr}main{padding:26px 5%}header{font-size:13px}}
+</style></head><body>
+<header><span>ИНФОРМАТИКА · 1-КУРС</span><span id="count">1 / 10</span></header><div class="track"><div id="bar"></div></div>
+<main>
+<section class="slide active center"><div class="icon">&#8635;</div><h1>Циклмен қосымша құру</h1><p>Информатика пәні</p><p>Орындаған: <strong>Дархан</strong></p><p>1-курс</p></section>
+<section class="slide"><h1>Цикл дегеніміз не?</h1><p>Цикл — бір әрекетті бірнеше рет қайталау.</p><div class="note"><p>Мысалы, компьютерге «Сәлем!» сөзін 100 рет шығару керек болса, бір команда жазып, оны 100 рет қайталатамыз.</p></div></section>
+<section class="slide"><h1>Цикл не үшін қажет?</h1><ul><li>Бір әрекетті бірнеше рет орындау.</li><li>Кодты қысқарту.</li><li>Қайталанатын жұмысты автоматтандыру.</li></ul><div class="note"><p>Бірдей командаларды қайта-қайта жазудың қажеті жоқ.</p></div></section>
+<section class="slide"><h1>Циклдің түрлері</h1><div class="grid"><div class="panel"><h2>for</h2><p>Қанша рет қайталау керек екенін білгенде қолданылады.</p><p>Мысал: 10 рет секіру.</p></div><div class="panel"><h2>while</h2><p>Белгілі бір шарт орындалып тұрғанда қолданылады.</p><p>Мысал: шаршағанша жүгіру.</p></div></div></section>
+<section class="slide"><h1>For циклі</h1><p>«Сәлем!» сөзін үш рет шығару.</p><div class="grid"><div class="panel"><h2>Код</h2><pre>for i in range(3):
+    print("Сәлем!")</pre></div><div class="panel"><h2>Нәтиже</h2><pre>Сәлем!
+Сәлем!
+Сәлем!</pre></div></div><p><strong>range(3)</strong> — 3 рет қайталау.</p></section>
+<section class="slide"><h1>While циклі</h1><p>1-ден 5-ке дейін санау.</p><div class="grid"><div class="panel"><h2>Код</h2><pre>i = 1
+while i &lt;= 5:
+    print(i)
+    i = i + 1</pre></div><div class="panel"><h2>Нәтиже</h2><pre>1
+2
+3
+4
+5</pre></div></div><p>Сан 5-тен асқанда цикл тоқтайды.</p></section>
+<section class="slide"><h1>Циклмен қосымша құру</h1><p>Бұл — қайталанатын әрекеттерді орындайтын бағдарлама жасау.</p><div class="grid"><div class="panel"><h2>Python коды</h2><pre>n = int(input("Сан: "))
+for i in range(1, 6):
+    print(n * i)</pre></div><div class="panel"><h2>Өзің тексер</h2><label for="num">Сан енгіз:</label> <input id="num" type="number" value="2" min="-1000" max="1000"><button id="run">Іске қосу</button><pre id="output">2
+4
+6
+8
+10</pre></div></div><p>Мысалы, 2 санын 1-ден 5-ке дейін көбейтеміз.</p></section>
+<section class="slide"><h1>Цикл қайда қолданылады?</h1><div class="grid"><div class="panel"><h2>Ойындар</h2><p>Кейіпкерлердің қозғалысын жаңарту.</p></div><div class="panel"><h2>Секундомер</h2><p>Уақытты әр секунд сайын жаңарту.</p></div><div class="panel"><h2>Калькулятор</h2><p>Бірнеше есепті кезекпен шығару.</p></div><div class="panel"><h2>Қосымшалар</h2><p>Қайталанатын жұмыстарды орындау.</p></div></div></section>
+<section class="slide"><h1>Қорытынды</h1><ul><li>Цикл дегеніміз — қайталау.</li><li>for — қайталау саны белгілі болғанда.</li><li>while — шарт орындалып тұрғанда.</li><li>Цикл бағдарламаны қысқа әрі түсінікті етеді.</li></ul></section>
+<section class="slide center"><div class="icon">&#10003;</div><h1>Назарларыңызға рақмет!</h1><p>Орындаған: <strong>Дархан</strong></p></section>
+</main>
+<footer><button id="prev">&#8592; Артқа</button><button id="fs">Толық экран</button><button id="next">Келесі &#8594;</button></footer>
+<script>
+const slides=[...document.querySelectorAll('.slide')], prev=document.querySelector('#prev'),next=document.querySelector('#next');let index=0;
+function show(){slides.forEach((s,i)=>s.classList.toggle('active',i===index));document.querySelector('#count').textContent=(index+1)+' / '+slides.length;document.querySelector('#bar').style.width=(100*(index+1)/slides.length)+'%';prev.disabled=index===0;next.disabled=index===slides.length-1}
+function move(n){index=Math.max(0,Math.min(slides.length-1,index+n));show()}
+prev.onclick=()=>move(-1);next.onclick=()=>move(1);document.querySelector('#fs').onclick=async()=>{try{if(document.fullscreenElement){await document.exitFullscreen()}else{await document.documentElement.requestFullscreen()}}catch(e){}};
+document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea,button'))return;if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1)});
+document.querySelector('#run').onclick=()=>{const input=document.querySelector('#num');if(input.value===''||!input.checkValidity())return;const n=Number(input.value);let lines=[];for(let i=1;i<=5;i++)lines.push(n*i);document.querySelector('#output').textContent=lines.join('\n')};show();
+</script><!-- SPEAKER-START -->
+
+<style>
+.speaker-note {
+    margin-top: 25px;
+    padding: 22px 28px;
+    background: #123a42;
+    border: 2px solid #5eead4;
+    border-radius: 16px;
+    text-align: left;
+    width: 100%;
+}
+
+.speaker-note h3 {
+    color: #5eead4;
+    font-size: 25px;
+    margin: 0 0 12px;
+}
+
+.speaker-note p {
+    color: #ffffff;
+    font-size: clamp(18px, 2vw, 27px);
+    line-height: 1.6;
+    margin: 0;
+}
+
+.speaker-hidden .speaker-note {
+    display: none;
+}
+
+#speakerButton {
+    background: #087f78;
+    color: white;
+}
+
+@media(max-width:700px) {
+    .speaker-note {
+        padding: 16px;
+    }
+}
+</style>
+
+<script>
+(() => {
+
+const encoded = [
+"0KHTmdC70LXQvNC10YLRgdGW0LfQtNC10YAg0LzQtSEg0JHSr9Cz0ZbQvSDQvNC10L0g0YbQuNC60LvQvNC10L0g0pvQvtGB0YvQvNGI0LAg0pvSsdGA0YMg0YLQsNKb0YvRgNGL0LHRi9C9INGC0q/RgdGW0L3QtNGW0YDQtdC80ZbQvS4=",
+
+"0KbQuNC60Lsg0LTQtdCz0LXQvdGW0LzRltC3IOKAkyDQsdGW0YAg05nRgNC10LrQtdGC0YLRliDSm9Cw0LnRgtCwLdKb0LDQudGC0LAg0L7RgNGL0L3QtNCw0YMuINCc0YvRgdCw0LvRiywg0LrQvtC80L/RjNGO0YLQtdGA0LPQtSDQodOZ0LvQtdC8INC00LXQs9C10L0g0YHTqdC30LTRliAxMDAg0YDQtdGCINC20LDQt9C00YvRgNKT0YvQvNGL0Lcg0LrQtdC70YHQtSwgMTAwINGA0LXRgiDQutC+0LQg0LbQsNC30LHQsNC50LzRi9C3LiDQkdGW0YAg0YbQuNC60Lsg0LDRgNKb0YvQu9GLINC60L7QvNC/0YzRjtGC0LXRgCDTqdC30ZYg0pvQsNC50YLQsNC70LDQudC00Ysu",
+
+"0KbQuNC60Lsg0LHRltC30LTRltKjINC20rHQvNGL0YHRi9C80YvQt9C00Ysg0LbQtdKj0ZbQu9C00LXRgtC10LTRli4g0JHRltGAINC60L7QvNCw0L3QtNCw0L3RiyDQsdGW0YAg0YDQtdGCINC20LDQt9Cw0LzRi9C3LCDQsNC7INC60L7QvNC/0YzRjtGC0LXRgCDQvtC90Ysg0LHRltGA0L3QtdGI0LUg0YDQtdGCINC+0YDRi9C90LTQsNC50LTRiy4=",
+
+"UHl0aG9uINGC0ZbQu9GW0L3QtNC1IGZvciDQttOZ0L3QtSB3aGlsZSDRhtC40LrQu9C00LXRgNGWINCx0LDRgC4g0JzRi9GB0LDQu9GLLCAxMCDRgNC10YIg0YHQtdC60ZbRgNGDIOKAkyBmb3IsINCw0Lsg0YjQsNGA0YjQsNKT0LDQvdGI0LAg0LbSr9Cz0ZbRgNGDIOKAkyB3aGlsZS4gRm9yINGG0LjQutC70ZbQvdC00LUg0pvQsNC50YLQsNC70LDRgyDRgdCw0L3RiyDQsdC10LvQs9GW0LvRliDQsdC+0LvRg9GLINC80q/QvNC60ZbQvSwgd2hpbGUg0YjQsNGA0YLSm9CwINCx0LDQudC70LDQvdGL0YHRgtGLINC20rHQvNGL0YEg0ZbRgdGC0LXQudC00ZYu",
+
+"0JzRi9C90LAg0LrQvtC00YLQsCByYW5nZSDRltGI0ZbQvdC00LXQs9GWIDMg0YHQsNC90Ysg05nRgNC10LrQtdGC0YLRliDSr9GIINGA0LXRgiDSm9Cw0LnRgtCw0LvQsNGD0LTRiyDQsdGW0LvQtNGW0YDQtdC00ZYuIFByaW50INC60L7QvNCw0L3QtNCw0YHRiyDQodOZ0LvQtdC8INC00LXQs9C10L0g0YHTqdC30LTRliDRjdC60YDQsNC90pPQsCDRiNGL0pPQsNGA0LDQtNGLLg==",
+
+"0JHSsdC7INC20LXRgNC00LUg0YHQsNC90LDRg9C00YsgMS3QtNC10L0g0LHQsNGB0YLQsNC50LzRi9C3LiDTmNGAINKb0LDQudGC0LDQu9Cw0pPQsNC90LTQsCDRgdCw0L3Sk9CwIDEg0pvQvtGB0YvQu9Cw0LTRiy4g0KHQsNC9IDUt0YLQtdC9INCw0YHSm9Cw0L3QtNCwINGG0LjQutC7INGC0L7Sm9GC0LDQudC00Ysu",
+
+"0JzRi9GB0LDQu9GLLCDQvNC10L0gMiDRgdCw0L3Ri9C9INC10L3Qs9GW0LfQtdC80ZbQvS4g0JHQsNKT0LTQsNGA0LvQsNC80LAg0L7QvdGLIDEt0LTQtdC9IDUt0LrQtSDQtNC10LnRltC90LPRliDRgdCw0L3QtNCw0YDSk9CwINC606nQsdC10LnRgtC10LTRli4g05jRgCDQtdGB0LXQv9GC0ZYg0LHTqdC70LXQuiDQttCw0LfRg9C00YvSoyDSm9Cw0LbQtdGC0ZYg0LbQvtKbLCDRhtC40LrQuyDTqdC30ZYg0pvQsNC50YLQsNC70LDQudC00Ysu",
+
+"0KbQuNC60Lsg0L7QudGL0L3QtNCw0YDQtNCwINC60LXQudGW0L/QutC10YDQu9C10YDQtNGW0qMg0pvQvtC30pPQsNC70YvRgdGL0L0g0LbQsNKj0LDRgNGC0YPSk9CwLCDRgdC10LrRg9C90LTQvtC80LXRgNC00LUg0YPQsNKb0YvRgtGC0Ysg0YHQsNC90LDRg9KT0LAg0LbTmdC90LUg0LHQsNGB0pvQsCDSm9Cw0LnRgtCw0LvQsNC90LDRgtGL0L0g0LbSsdC80YvRgdGC0LDRgNKT0LAg0pvQvtC70LTQsNC90YvQu9Cw0LTRiy4=",
+
+"0prQvtGA0YvRgtGL0L3QtNGL0LvQsNC5INC60LXQu9C1LCDRhtC40LrQuyDigJMg0LHRltGAINOZ0YDQtdC60LXRgtGC0ZYg0pvQsNC50YLQsNC70LDRgyDRgtOZ0YHRltC70ZYuINCe0Lsg0LrQvtC00YLRiyDSm9GL0YHSm9Cw0YDRgtCw0LTRiyDQttOZ0L3QtSDQsdCw0pPQtNCw0YDQu9Cw0LzQsCDQttCw0YHQsNGD0LTRiyDQttC10qPRltC70LTQtdGC0LXQtNGWLg==",
+
+"0J7RgdGL0LzQtdC9INC/0YDQtdC30LXQvdGC0LDRhtC40Y/QvCDQsNGP0pvRgtCw0LvQtNGLLiDQndCw0LfQsNGA0LvQsNGA0YvSo9GL0LfSk9CwINGA0LDSm9C80LXRgiE="
+];
+
+function decode(value) {
+    return new TextDecoder("utf-8").decode(
+        Uint8Array.from(atob(value), c => c.charCodeAt(0))
+    );
+}
+
+const title = decode(
+    "0KLSr9GB0ZbQvdC00ZbRgNC80LU="
+);
+
+const showText = decode(
+    "0KLSr9GB0ZbQvdC00ZbRgNGDINC805nRgtGW0L3RltC9INC606nRgNGB0LXRgtGD"
+);
+
+const hideText = decode(
+    "0KLSr9GB0ZbQvdC00ZbRgNGDINC805nRgtGW0L3RltC9INC20LDRgdGL0YDRgw=="
+);
+
+document.querySelectorAll(".slide").forEach((slide, i) => {
+
+    if (!encoded[i]) return;
+
+    const panel = document.createElement("div");
+    panel.className = "speaker-note";
+
+    const heading = document.createElement("h3");
+    heading.textContent = title;
+
+    const paragraph = document.createElement("p");
+    paragraph.textContent = decode(encoded[i]);
+
+    panel.appendChild(heading);
+    panel.appendChild(paragraph);
+
+    slide.appendChild(panel);
+});
+
+const button = document.createElement("button");
+button.id = "speakerButton";
+button.textContent = hideText;
+
+button.onclick = () => {
+
+    const hidden = document.body.classList.toggle("speaker-hidden");
+
+    button.textContent = hidden ? showText : hideText;
+
+};
+
+document.querySelector("footer").appendChild(button);
+
+})();
+</script>
+
+<!-- SPEAKER-END -->
+<!-- MATRIX-START -->
+
+<style>
+
+:root {
+    --neon: #00ff88;
+    --dark: #020b07;
+}
+
+body {
+    background: #020b07 !important;
+    color: #eafff3 !important;
+    isolation: isolate;
+}
+
+#matrixCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.48;
+}
+
+body > header,
+body > main,
+body > footer,
+body > section,
+body > .track,
+body > .progress {
+    position: relative;
+    z-index: 2;
+}
+
+header {
+    background: rgba(2, 15, 9, 0.94) !important;
+    color: #00ff88 !important;
+    border-bottom: 1px solid #00ff88;
+    box-shadow: 0 0 25px rgba(0,255,136,0.2);
+    backdrop-filter: blur(14px);
+}
+
+footer {
+    background: rgba(2, 15, 9, 0.92) !important;
+    border-top: 1px solid rgba(0,255,136,0.25);
+    backdrop-filter: blur(14px);
+}
+
+.slide {
+    position: relative;
+}
+
+h1 {
+    color: #00ff88 !important;
+    text-shadow:
+        0 0 12px rgba(0,255,136,0.6),
+        0 0 35px rgba(0,255,136,0.25);
+    font-weight: 800 !important;
+}
+
+h2, h3, strong {
+    color: #57ffaa !important;
+}
+
+p, li {
+    color: #f0fff6 !important;
+    text-shadow: 0 2px 5px #000000;
+    font-weight: 500;
+}
+
+.panel, .card, .example, .note {
+    background: rgba(3, 25, 14, 0.92) !important;
+    border: 1px solid rgba(0,255,136,0.5) !important;
+    border-radius: 18px !important;
+    backdrop-filter: blur(15px);
+    box-shadow:
+        0 0 22px rgba(0,255,136,0.10),
+        inset 0 0 25px rgba(0,255,136,0.025);
+}
+
+.speaker-note {
+    background: rgba(5, 32, 18, 0.95) !important;
+    border: 1px solid #00ff88 !important;
+    box-shadow: 0 0 20px rgba(0,255,136,0.12);
+    backdrop-filter: blur(15px);
+}
+
+pre {
+    background: rgba(0, 8, 3, 0.96) !important;
+    color: #70ffab !important;
+    border: 1px solid #17683b;
+    box-shadow: inset 0 0 22px rgba(0,255,136,0.07);
+}
+
+button, #speakerButton {
+    background: rgba(2, 30, 15, 0.95) !important;
+    color: #00ff88 !important;
+    border: 1px solid #00ff88 !important;
+    border-radius: 10px !important;
+    box-shadow: 0 0 10px rgba(0,255,136,0.15);
+    transition: 0.25s ease !important;
+}
+
+button:hover:not(:disabled) {
+    background: #00ff88 !important;
+    color: #001309 !important;
+    box-shadow: 0 0 25px rgba(0,255,136,0.55);
+    transform: translateY(-2px);
+}
+
+button:disabled {
+    opacity: 0.25 !important;
+}
+
+#bar, #progressBar {
+    background: linear-gradient(
+        90deg,
+        #006b36,
+        #00ff88,
+        #aaffcf
+    ) !important;
+    box-shadow: 0 0 12px #00ff88;
+}
+
+.track, .progress {
+    background: #031c0d !important;
+}
+
+.icon, .loop-icon {
+    color: #00ff88 !important;
+    text-shadow: 0 0 30px #00ff88;
+    animation: matrixPulse 3s ease-in-out infinite;
+}
+
+@keyframes matrixPulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.06);
+        opacity: 0.8;
+    }
+}
+
+input {
+    background: #020b07 !important;
+    color: #00ff88 !important;
+    border: 1px solid #00ff88 !important;
+}
+
+::selection {
+    background: #00ff88;
+    color: #000;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .icon, .loop-icon {
+        animation: none;
+    }
+}
+
+</style>
+
+<style>
+
+#matrixCanvas {
+    opacity: 0.68 !important;
+}
+
+</style>
+
+<canvas id="matrixCanvas" aria-hidden="true"></canvas>
+
+<script>
+
+(() => {
+
+    const canvas = document.getElementById("matrixCanvas");
+    const ctx = canvas.getContext("2d");
+
+    const fontSize = 23;
+    const columnWidth = 34;
+    const rowHeight = 26;
+
+    const symbols = [
+        "0", "1", "00", "11", "01", "10"
+    ];
+
+    let width = 0;
+    let height = 0;
+    let columns = [];
+    let lastFrame = 0;
+
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    function resize() {
+
+        width = window.innerWidth;
+        height = window.innerHeight;
+
+        const dpr = Math.min(
+            window.devicePixelRatio || 1, 1.5
+        );
+
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+
+        canvas.style.width = width + "px";
+        canvas.style.height = height + "px";
+
+        ctx.setTransform(
+            dpr, 0, 0, dpr, 0, 0
+        );
+
+        const columnCount = Math.ceil(
+            width / columnWidth
+        );
+
+        const rowCount = Math.ceil(
+            height / rowHeight
+        ) + 2;
+
+        columns = Array.from(
+            {length: columnCount},
+            () => ({
+
+                offset: Math.random() * rowHeight,
+
+                phase: Math.random() * 20,
+
+                speed: 0.8 + Math.random() * 1.6,
+
+                digits: Array.from(
+                    {length: rowCount},
+                    () => symbols[
+                        Math.floor(
+                            Math.random() * symbols.length
+                        )
+                    ]
+                )
+
+            })
+        );
+
+    }
+
+    function draw(time) {
+
+        ctx.clearRect(
+            0, 0, width, height
+        );
+
+        ctx.fillStyle = "#020a05";
+
+        ctx.fillRect(
+            0, 0, width, height
+        );
+
+        ctx.font =
+            "bold " + fontSize + "px Consolas, monospace";
+
+        ctx.textBaseline = "top";
+
+        columns.forEach((column, i) => {
+
+            if (!reducedMotion) {
+
+                column.offset += column.speed;
+
+                if (column.offset >= rowHeight) {
+
+                    column.offset -= rowHeight;
+
+                    column.digits.unshift(
+                        symbols[
+                            Math.floor(
+                                Math.random() * symbols.length
+                            )
+                        ]
+                    );
+
+                    column.digits.pop();
+
+                }
+
+            }
+
+            const x = i * columnWidth;
+
+            column.digits.forEach((digit, j) => {
+
+                const y =
+                    j * rowHeight +
+                    column.offset -
+                    rowHeight;
+
+                const motionTime =
+                    reducedMotion ? 0 : time;
+
+                const wave = (
+                    Math.sin(
+                        j * 0.42 -
+                        motionTime * 0.002 +
+                        column.phase
+                    ) + 1
+                ) / 2;
+
+                const alpha =
+                    0.18 + wave * 0.53;
+
+                if (wave > 0.97) {
+
+                    ctx.fillStyle =
+                        "rgba(150,255,195,0.95)";
+
+                } else {
+
+                    ctx.fillStyle =
+                        "rgba(0,255,115," +
+                        alpha + ")";
+
+                }
+
+                ctx.fillText(
+                    digit,
+                    x + 2,
+                    y
+                );
+
+            });
+
+        });
+
+    }
+
+    function animate(time) {
+
+        if (time - lastFrame >= 45) {
+
+            draw(time);
+
+            lastFrame = time;
+
+        }
+
+        requestAnimationFrame(animate);
+
+    }
+
+    window.addEventListener("resize", () => {
+
+        resize();
+
+        draw(0);
+
+    });
+
+    resize();
+
+    draw(0);
+
+    if (!reducedMotion) {
+        requestAnimationFrame(animate);
+    }
+
+})();
+
+</script>
+
+<!-- MATRIX-END -->
+<!-- COLORS-START -->
+
+<style>
+
+.neon-word {
+    font-weight: 800 !important;
+}
+
+.neon-green {
+    color: #00ff88 !important;
+    text-shadow: 0 0 12px #00ff8855 !important;
+}
+
+.neon-blue {
+    color: #38bdf8 !important;
+    text-shadow: 0 0 12px #38bdf855 !important;
+}
+
+.neon-yellow {
+    color: #ffe45c !important;
+    text-shadow: 0 0 12px #ffe45c55 !important;
+}
+
+.neon-purple {
+    color: #c084fc !important;
+    text-shadow: 0 0 12px #c084fc55 !important;
+}
+
+.neon-pink {
+    color: #ff709c !important;
+    text-shadow: 0 0 12px #ff709c55 !important;
+}
+
+.neon-orange {
+    color: #ffac55 !important;
+    text-shadow: 0 0 12px #ffac5555 !important;
+}
+
+.slide h1 {
+    font-weight: 900 !important;
+    line-height: 1.3 !important;
+}
+
+.slide p,
+.slide li {
+    font-weight: 600 !important;
+    letter-spacing: 0.3px;
+}
+
+.slide h1 .neon-word {
+    display: inline-block;
+    margin-right: 0.15em;
+}
+
+.slide li:nth-child(1)::marker {
+    color: #00ff88;
+}
+
+.slide li:nth-child(2)::marker {
+    color: #38bdf8;
+}
+
+.slide li:nth-child(3)::marker {
+    color: #ffe45c;
+}
+
+.slide li:nth-child(4)::marker {
+    color: #c084fc;
+}
+
+.slide li:nth-child(5)::marker {
+    color: #ff709c;
+}
+
+pre {
+    font-weight: 600 !important;
+}
+
+.speaker-note {
+    border-color: #38bdf8 !important;
+}
+
+.speaker-note h3 {
+    color: #38bdf8 !important;
+    font-weight: 800 !important;
+}
+
+.speaker-note p {
+    line-height: 1.7 !important;
+}
+
+</style>
+
+<script>
+
+(() => {
+
+    const palette = [
+        "green",
+        "blue",
+        "yellow",
+        "purple",
+        "pink",
+        "orange"
+    ];
+
+    document.querySelectorAll(".slide h1").forEach(title => {
+
+        const words = title.textContent.trim().split(/\s+/);
+
+        title.replaceChildren();
+
+        words.forEach((word, i) => {
+
+            const span = document.createElement("span");
+
+            span.className =
+                "neon-word neon-" +
+                palette[i % palette.length];
+
+            span.textContent = word;
+
+            title.appendChild(span);
+
+            if (i < words.length - 1) {
+                title.appendChild(
+                    document.createTextNode(" ")
+                );
+            }
+
+        });
+
+    });
+
+    const keywords = [
+
+        {
+            pattern: /for/gi,
+            color: "blue"
+        },
+
+        {
+            pattern: /while/gi,
+            color: "yellow"
+        },
+
+        {
+            pattern: /python/gi,
+            color: "purple"
+        },
+
+        {
+            pattern: /range|print|input/gi,
+            color: "orange"
+        },
+
+        {
+            pattern: /\u0446\u0438\u043A\u043B/gi,
+            color: "green"
+        },
+
+        {
+            pattern: /\u049B\u0430\u0439\u0442\u0430\u043B\u0430[\u0400-\u04FF]*/gi,
+            color: "blue"
+        },
+
+        {
+            pattern: /\u0431\u0430\u0493\u0434\u0430\u0440\u043B\u0430\u043C\u0430[\u0400-\u04FF]*/gi,
+            color: "purple"
+        },
+
+        {
+            pattern: /\u0448\u0430\u0440\u0442[\u0400-\u04FF]*/gi,
+            color: "yellow"
+        },
+
+        {
+            pattern: /\b\d+\b/g,
+            color: "pink"
+        }
+
+    ];
+
+    function highlight(element) {
+
+        const walker = document.createTreeWalker(
+            element,
+            NodeFilter.SHOW_TEXT
+        );
+
+        const nodes = [];
+
+        while (walker.nextNode()) {
+            nodes.push(walker.currentNode);
+        }
+
+        nodes.forEach(node => {
+
+            if (node.parentElement.closest(".neon-word")) {
+                return;
+            }
+
+            const value = node.textContent;
+
+            const matches = [];
+
+            keywords.forEach(item => {
+
+                const expression = new RegExp(
+                    item.pattern.source,
+                    item.pattern.flags
+                );
+
+                for (const match of value.matchAll(expression)) {
+
+                    matches.push({
+                        start: match.index,
+                        end: match.index + match[0].length,
+                        text: match[0],
+                        color: item.color
+                    });
+
+                }
+
+            });
+
+            if (!matches.length) return;
+
+            matches.sort((a,b) =>
+                a.start - b.start ||
+                b.end - a.end
+            );
+
+            const fragment = document.createDocumentFragment();
+
+            let cursor = 0;
+
+            matches.forEach(match => {
+
+                if (match.start < cursor) return;
+
+                fragment.appendChild(
+                    document.createTextNode(
+                        value.slice(cursor,match.start)
+                    )
+                );
+
+                const span = document.createElement("span");
+
+                span.className =
+                    "neon-word neon-" + match.color;
+
+                span.textContent = match.text;
+
+                fragment.appendChild(span);
+
+                cursor = match.end;
+
+            });
+
+            fragment.appendChild(
+                document.createTextNode(
+                    value.slice(cursor)
+                )
+            );
+
+            node.replaceWith(fragment);
+
+        });
+
+    }
+
+    document.querySelectorAll(
+        ".slide p, .slide li, .slide h2, .slide h3, .slide pre"
+    ).forEach(highlight);
+
+})();
+
+</script>
+
+<!-- COLORS-END -->
+<!-- OUTLINE-START -->
+
+<style>
+
+.slide h1,
+.slide h1 .neon-word {
+
+    -webkit-text-stroke: 5px #000000 !important;
+
+    paint-order: stroke fill;
+
+    text-shadow:
+        -2px -2px 0 #000,
+         2px -2px 0 #000,
+        -2px  2px 0 #000,
+         2px  2px 0 #000,
+         0 0 14px currentColor !important;
+
+}
+
+.slide h2,
+.slide h3,
+.slide h2 .neon-word,
+.slide h3 .neon-word {
+
+    -webkit-text-stroke: 3px #000000 !important;
+
+    paint-order: stroke fill;
+
+    text-shadow:
+        -1px -1px 0 #000,
+         1px -1px 0 #000,
+        -1px  1px 0 #000,
+         1px  1px 0 #000 !important;
+
+}
+
+.slide p,
+.slide li,
+.slide p .neon-word,
+.slide li .neon-word,
+.slide strong {
+
+    -webkit-text-stroke: 3px #000000 !important;
+
+    paint-order: stroke fill;
+
+    text-shadow:
+        -1px -1px 0 #000,
+         1px -1px 0 #000,
+        -1px  1px 0 #000,
+         1px  1px 0 #000,
+         0 3px 6px #000 !important;
+
+}
+
+.icon,
+.loop-icon {
+
+    -webkit-text-stroke: 5px #000000 !important;
+
+    paint-order: stroke fill;
+
+    text-shadow:
+        0 0 8px #000,
+        0 0 20px #00ff88 !important;
+
+}
+
+.slide pre,
+.slide pre .neon-word {
+
+    -webkit-text-stroke: 1px #000000 !important;
+
+    paint-order: stroke fill;
+
+}
+
+</style>
+
+<!-- OUTLINE-END -->
+<!-- HACKER-BUTTONS-START -->
+
+<style>
+
+footer {
+    gap: 16px !important;
+    padding: 20px !important;
+}
+
+footer button,
+footer #speakerButton {
+
+    position: relative;
+
+    overflow: hidden;
+
+    background: #03150b !important;
+
+    color: #00ff88 !important;
+
+    border: 1px solid #00ff88 !important;
+
+    border-radius: 0 !important;
+
+    font-family: Consolas, "Courier New", monospace !important;
+
+    font-size: clamp(12px, 1.25vw, 18px) !important;
+
+    font-weight: 900 !important;
+
+    text-transform: uppercase;
+
+    letter-spacing: 1.3px;
+
+    padding: 16px 24px !important;
+
+    clip-path: polygon(
+        12px 0,
+        100% 0,
+        100% calc(100% - 12px),
+        calc(100% - 12px) 100%,
+        0 100%,
+        0 12px
+    );
+
+    text-shadow: 0 0 8px #00ff88;
+
+    box-shadow:
+        inset 0 0 15px #00ff8822,
+        0 0 18px #00ff8833;
+
+    transition: all 0.25s ease !important;
+
+}
+
+footer button::before {
+
+    content: "[ ";
+
+    color: inherit;
+
+}
+
+footer button::after {
+
+    content: " ]";
+
+    color: inherit;
+
+}
+
+footer button:hover:not(:disabled) {
+
+    background: #00ff88 !important;
+
+    color: #00190b !important;
+
+    text-shadow: none !important;
+
+    box-shadow: 0 0 35px #00ff88 !important;
+
+    transform: translateY(-3px) !important;
+
+}
+
+footer button:active:not(:disabled) {
+
+    transform: scale(0.96) !important;
+
+}
+
+footer #next:not(:disabled),
+footer #nextBtn:not(:disabled) {
+
+    background: #003b1d !important;
+
+    animation: terminalPulse 2s infinite;
+
+}
+
+footer #speakerButton {
+
+    color: #38bdf8 !important;
+
+    border-color: #38bdf8 !important;
+
+    background: #031d29 !important;
+
+    text-shadow: 0 0 9px #38bdf8;
+
+}
+
+footer #speakerButton:hover {
+
+    background: #38bdf8 !important;
+
+    color: #001522 !important;
+
+}
+
+footer button:disabled {
+
+    opacity: 0.30 !important;
+
+    animation: none !important;
+
+}
+
+footer button:focus-visible {
+
+    outline: 2px solid #ffffff;
+
+    outline-offset: -5px;
+
+}
+
+@keyframes terminalPulse {
+
+    0%, 100% {
+
+        box-shadow: inset 0 0 8px #00ff8833;
+
+    }
+
+    50% {
+
+        box-shadow: inset 0 0 25px #00ff8877;
+
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    footer button {
+
+        animation: none !important;
+
+    }
+
+}
+
+</style>
+
+<!-- HACKER-BUTTONS-END -->
+<!-- CYBER-FOOTER-START -->
+
+<style>
+
+footer {
+    position: relative !important;
+    isolation: isolate;
+    overflow: hidden;
+    background: #020b07 !important;
+}
+
+#cyberSymbols {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(40px, 1fr));
+    grid-auto-rows: 1fr;
+    gap: 5px;
+    padding: 8px;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.cyber-symbol {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    font-family: Consolas, monospace;
+
+    font-size: 24px;
+
+    font-weight: 900;
+
+    color: var(--symbol-color);
+
+    text-shadow:
+        0 0 5px var(--symbol-color),
+        0 0 15px var(--symbol-color);
+
+    animation: cyberGlow
+        var(--speed)
+        ease-in-out
+        infinite;
+
+    animation-delay: var(--delay);
+
+}
+
+footer button {
+
+    position: relative;
+
+    z-index: 3;
+
+    background-color: #03150b !important;
+
+}
+
+footer #speakerButton {
+
+    background-color: #031d29 !important;
+
+}
+
+@keyframes cyberGlow {
+
+    0%, 100% {
+
+        opacity: 0.12;
+
+        transform: scale(0.85);
+
+    }
+
+    50% {
+
+        opacity: 0.85;
+
+        transform: scale(1.05);
+
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .cyber-symbol {
+
+        animation: none;
+
+        opacity: 0.35;
+
+    }
+
+}
+
+</style>
+
+<script>
+
+(() => {
+
+    const footer = document.querySelector("footer");
+
+    const layer = document.createElement("div");
+
+    layer.id = "cyberSymbols";
+
+    layer.setAttribute("aria-hidden", "true");
+
+    footer.prepend(layer);
+
+    const symbols = [
+
+        {text: "\u00D7", color: "#ff1744"},
+
+        {text: "\u2713", color: "#00ff88"},
+
+        {text: "\u2298", color: "#ff1744"},
+
+        {text: "+", color: "#38bdf8"},
+
+        {text: "\u26A0", color: "#ffdd00"},
+
+        {text: "\u2713", color: "#00ff88"},
+
+        {text: "0", color: "#00ff88"},
+
+        {text: "1", color: "#00ff88"}
+
+    ];
+
+    function createSymbols() {
+
+        layer.replaceChildren();
+
+        const count = Math.ceil(
+            footer.clientWidth / 45
+        ) * 2;
+
+        for (let i = 0; i < count; i++) {
+
+            const item = symbols[
+                i % symbols.length
+            ];
+
+            const element =
+                document.createElement("span");
+
+            element.className = "cyber-symbol";
+
+            element.textContent = item.text;
+
+            element.style.setProperty(
+                "--symbol-color",
+                item.color
+            );
+
+            element.style.setProperty(
+                "--speed",
+                (2.5 + Math.random() * 3) + "s"
+            );
+
+            element.style.setProperty(
+                "--delay",
+                (-Math.random() * 5) + "s"
+            );
+
+            layer.appendChild(element);
+
+        }
+
+    }
+
+    createSymbols();
+
+    window.addEventListener(
+        "resize",
+        createSymbols
+    );
+
+})();
+
+</script>
+
+<!-- CYBER-FOOTER-END -->
+<!-- TERMINAL-TEXT-START -->
+
+<style>
+
+body,
+.slide h1,
+.slide h2,
+.slide h3,
+.slide p,
+.slide li,
+.slide strong,
+.slide pre,
+.speaker-note,
+header,
+footer,
+button,
+input {
+
+    font-family:
+        "Cascadia Code",
+        Consolas,
+        "Courier New",
+        monospace !important;
+
+}
+
+.slide h1 {
+
+    font-weight: 900 !important;
+
+    letter-spacing: 1px;
+
+}
+
+.slide p,
+.slide li {
+
+    font-weight: 700 !important;
+
+    letter-spacing: 0.3px;
+
+    line-height: 1.6;
+
+}
+
+.typing-active .terminal-char:not(.typed) {
+
+    visibility: hidden;
+
+}
+
+.terminal-char {
+
+    color: inherit;
+
+    font: inherit;
+
+    text-shadow: inherit;
+
+    -webkit-text-stroke: inherit;
+
+    paint-order: inherit;
+
+}
+
+.terminal-cursor {
+
+    color: #00ff88 !important;
+
+    text-shadow: 0 0 12px #00ff88 !important;
+
+    animation: terminalCursor 0.8s infinite;
+
+}
+
+@keyframes terminalCursor {
+
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .terminal-cursor {
+
+        animation: none;
+
+    }
+
+}
+
+</style>
+
+<script>
+
+(() => {
+
+    const slides = Array.from(
+        document.querySelectorAll(".slide")
+    );
+
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    let animation = 0;
+    let activeSlide = null;
+
+    function prepare(slide) {
+
+        const targets = slide.querySelectorAll(
+            "h1, h2, h3, p, li, pre"
+        );
+
+        const textNodes = new Set();
+
+        targets.forEach(target => {
+
+            if (target.id === "output") return;
+
+            const walker = document.createTreeWalker(
+                target,
+                NodeFilter.SHOW_TEXT
+            );
+
+            while (walker.nextNode()) {
+
+                const node = walker.currentNode;
+
+                if (node.textContent.trim()) {
+
+                    textNodes.add(node);
+
+                }
+
+            }
+
+        });
+
+        textNodes.forEach(node => {
+
+            const fragment =
+                document.createDocumentFragment();
+
+            Array.from(node.textContent).forEach(char => {
+
+                if (/\s/.test(char)) {
+
+                    fragment.appendChild(
+                        document.createTextNode(char)
+                    );
+
+                    return;
+
+                }
+
+                const span =
+                    document.createElement("span");
+
+                span.className = "terminal-char";
+
+                span.textContent = char;
+
+                fragment.appendChild(span);
+
+            });
+
+            node.replaceWith(fragment);
+
+        });
+
+    }
+
+    slides.forEach(prepare);
+
+    function typeSlide(slide) {
+
+        cancelAnimationFrame(animation);
+
+        if (activeSlide) {
+
+            activeSlide.classList.remove(
+                "typing-active"
+            );
+
+        }
+
+        activeSlide = slide;
+
+        const chars = Array.from(
+            slide.querySelectorAll(".terminal-char")
+        );
+
+        const visibleChars = chars.filter(char => {
+
+            const note =
+                char.closest(".speaker-note");
+
+            if (
+                note &&
+                document.body.classList.contains("speaker-hidden")
+            ) {
+                return false;
+            }
+
+            return true;
+
+        });
+
+        chars.forEach(char => {
+
+            char.classList.remove(
+                "typed",
+                "terminal-cursor"
+            );
+
+        });
+
+        chars.filter(char =>
+            !visibleChars.includes(char)
+        ).forEach(char => {
+
+            char.classList.add("typed");
+
+        });
+
+        if (reducedMotion) {
+
+            chars.forEach(char =>
+                char.classList.add("typed")
+            );
+
+            return;
+
+        }
+
+        slide.classList.add("typing-active");
+
+        let position = 0;
+        let previous = null;
+
+        const speed = Math.max(
+            1,
+            Math.ceil(visibleChars.length / 28)
+        );
+
+        let lastTyped = 0;
+        let nextDelay = 0;
+
+        function type(time) {
+
+            if (time - lastTyped < nextDelay) {
+
+                animation = requestAnimationFrame(type);
+
+                return;
+
+            }
+
+            lastTyped = time;
+
+            nextDelay = 12 + Math.random() * 10;
+
+            if (
+                previous &&
+                /[.!?,:]/.test(previous.textContent)
+            ) {
+                nextDelay += 20;
+            }
+
+            if (previous) {
+
+                previous.classList.remove(
+                    "terminal-cursor"
+                );
+
+            }
+
+            for (let i = 0; i < speed; i++) {
+
+                if (position >= visibleChars.length) {
+
+                    slide.classList.remove(
+                        "typing-active"
+                    );
+
+                    return;
+
+                }
+
+                const char = visibleChars[position];
+
+                char.classList.add("typed");
+
+                previous = char;
+
+                position++;
+
+            }
+
+            if (previous) {
+
+                previous.classList.add(
+                    "terminal-cursor"
+                );
+
+            }
+
+            animation = requestAnimationFrame(type);
+
+        }
+
+        animation = requestAnimationFrame(type);
+
+    }
+
+    function checkSlide() {
+
+        const current = document.querySelector(
+            ".slide.active"
+        );
+
+        if (current && current !== activeSlide) {
+
+            typeSlide(current);
+
+        }
+
+    }
+
+    const observer = new MutationObserver(
+        checkSlide
+    );
+
+    slides.forEach(slide => {
+
+        observer.observe(slide, {
+
+            attributes: true,
+
+            attributeFilter: ["class"]
+
+        });
+
+    });
+
+    checkSlide();
+
+})();
+
+</script>
+
+<!-- TERMINAL-TEXT-END -->
+
+
+<!-- GLITCH-FIX-START -->
+
+<style>
+
+#matrixCanvas {
+
+    opacity: 0.48 !important;
+
+}
+
+.slide {
+
+    position: relative !important;
+
+    padding: 30px 40px;
+
+    background: rgba(0, 8, 4, 0.76);
+
+    border-radius: 20px;
+
+    border: 1px solid rgba(0,255,136,0.25);
+
+    box-shadow: 0 0 45px rgba(0,0,0,0.8);
+
+}
+
+.slide h1,
+.slide h2,
+.slide h3,
+.slide p,
+.slide li,
+.slide strong,
+.slide .neon-word,
+.slide .terminal-char {
+
+    font-family: Arial, "Segoe UI", sans-serif !important;
+
+    font-weight: 900 !important;
+
+    -webkit-text-stroke: 0 !important;
+
+    paint-order: normal !important;
+
+    text-shadow:
+
+        -1px -1px 0 #000,
+
+         1px -1px 0 #000,
+
+        -1px  1px 0 #000,
+
+         1px  1px 0 #000,
+
+         0 0 8px #000,
+
+         0 0 12px currentColor !important;
+
+}
+
+.slide h1 {
+
+    font-size: clamp(34px, 4.8vw, 72px) !important;
+
+    line-height: 1.25 !important;
+
+}
+
+.slide p,
+.slide li {
+
+    font-size: clamp(20px, 2.3vw, 34px) !important;
+
+    line-height: 1.5 !important;
+
+    color: #ffffff !important;
+
+}
+
+.slide pre,
+.slide pre .terminal-char,
+.slide pre .neon-word {
+
+    font-family: Consolas, monospace !important;
+
+    font-weight: 800 !important;
+
+    -webkit-text-stroke: 0 !important;
+
+    text-shadow: 0 0 5px currentColor !important;
+
+}
+
+.speaker-note {
+
+    background: rgba(0, 12, 6, 0.97) !important;
+
+    border: 2px solid #38bdf8 !important;
+
+}
+
+.speaker-note p {
+
+    font-size: clamp(19px, 1.8vw, 27px) !important;
+
+}
+
+.slide.active h1 {
+
+    animation: quickGlitch 0.75s ease-out both;
+
+}
+
+.slide.active::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 10;
+
+    pointer-events: none;
+
+    border-radius: inherit;
+
+    background: repeating-linear-gradient(
+        0deg,
+        transparent 0px,
+        transparent 30px,
+        rgba(0,255,255,0.25) 31px,
+        rgba(255,0,70,0.15) 35px,
+        transparent 38px
+    );
+
+    opacity: 0;
+
+    animation: signalError 0.75s ease-out both;
+
+}
+
+@keyframes quickGlitch {
+
+    0% {
+
+        transform: translateX(-7px) skewX(4deg);
+
+        filter:
+            drop-shadow(-5px 0 #ff1744)
+            drop-shadow(5px 0 #00ffff);
+
+    }
+
+    30% {
+
+        transform: translateX(6px) skewX(-3deg);
+
+        filter:
+            drop-shadow(4px 0 #ff1744)
+            drop-shadow(-4px 0 #00ffff);
+
+    }
+
+    60% {
+
+        transform: translateX(-3px);
+
+    }
+
+    100% {
+
+        transform: translateX(0);
+
+        filter: none;
+
+    }
+
+}
+
+@keyframes signalError {
+
+    0% {
+
+        opacity: 0.25;
+
+        transform: translateY(-8px);
+
+    }
+
+    50% {
+
+        opacity: 0.4;
+
+        transform: translateY(8px);
+
+    }
+
+    100% {
+
+        opacity: 0;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .slide {
+
+        padding: 20px;
+
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .slide.active h1,
+
+    .slide.active::after {
+
+        animation: none !important;
+
+    }
+
+}
+
+</style>
+
+<!-- GLITCH-FIX-END -->
+<!-- REAL-GLITCH-START -->
+
+<style>
+
+#hackerStream {
+    position: relative;
+    z-index: 5;
+    width: 100%;
+    overflow: hidden;
+    padding: 10px 0;
+    background: #010a04;
+    border-bottom: 1px solid #00ff88;
+    font: 900 18px Consolas, monospace;
+    white-space: nowrap;
+}
+
+#streamTrack {
+    display: flex;
+    width: max-content;
+    animation: streamMove 12s linear infinite;
+}
+
+.streamGroup {
+    display: flex;
+    gap: 55px;
+    padding-right: 55px;
+}
+
+@keyframes streamMove {
+    from {transform: translateX(0)}
+    to {transform: translateX(-50%)}
+}
+
+#hackerStatus {
+    position: fixed;
+    top: 130px;
+    right: 20px;
+    z-index: 9999;
+    padding: 16px 25px;
+    background: #000;
+    color: #ff1744;
+    border: 2px solid currentColor;
+    font: 900 20px Consolas, monospace;
+    box-shadow: 0 0 20px currentColor;
+    text-shadow: 0 0 8px currentColor;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.15s;
+}
+
+#hackerStatus.visible {
+    opacity: 1;
+}
+
+.slide.signal-lost h1,
+.slide.signal-lost h2,
+.slide.signal-lost h3,
+.slide.signal-lost p,
+.slide.signal-lost li {
+    filter: grayscale(1) !important;
+    animation: hackerDistortion 0.55s ease-out !important;
+}
+
+@keyframes hackerDistortion {
+
+    0% {
+        transform: translateX(-8px);
+        opacity: 0.65;
+    }
+
+    35% {
+        transform: translateX(7px) skewX(3deg);
+        opacity: 0.85;
+    }
+
+    70% {
+        transform: translateX(-3px);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+
+}
+
+.slide.signal-lost {
+    border-color: #ff1744 !important;
+    box-shadow: 0 0 35px #ff174466 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #streamTrack,
+    .slide.signal-lost h1,
+    .slide.signal-lost h2,
+    .slide.signal-lost h3,
+    .slide.signal-lost p,
+    .slide.signal-lost li {
+        animation: none !important;
+    }
+}
+
+</style>
+
+<script>
+
+(() => {
+
+    const messages = [
+        ["[ERROR] NETWORK UNAVAILABLE", "#ff1744"],
+        ["[!] SIGNAL LOST", "#ff4567"],
+        ["[~] RECONNECTING...", "#ffe45c"],
+        ["[OK] CONNECTION RESTORED", "#00ff88"],
+        ["[+] SYSTEM ONLINE", "#38bdf8"]
+    ];
+
+    const stream = document.createElement("div");
+    stream.id = "hackerStream";
+
+    const track = document.createElement("div");
+    track.id = "streamTrack";
+
+    function createGroup() {
+
+        const group = document.createElement("div");
+        group.className = "streamGroup";
+
+        messages.forEach(([message, color]) => {
+
+            const span = document.createElement("span");
+
+            span.textContent = message;
+            span.style.color = color;
+            span.style.textShadow = "0 0 10px " + color;
+
+            group.appendChild(span);
+
+        });
+
+        return group;
+
+    }
+
+    track.appendChild(createGroup());
+    track.appendChild(createGroup());
+
+    stream.appendChild(track);
+
+    const header = document.querySelector("header");
+
+    if (header) {
+        header.after(stream);
+    }
+
+    const status = document.createElement("div");
+
+    status.id = "hackerStatus";
+
+    document.body.appendChild(status);
+
+    const symbols = "01#$%?@";
+
+    let busy = false;
+
+    const reducedMotion = matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    function showStatus(message, color) {
+
+        status.textContent = message;
+        status.style.color = color;
+
+        status.classList.add("visible");
+
+    }
+
+    function glitch() {
+
+        if (busy) return;
+
+        const slide = document.querySelector(".slide.active");
+
+        if (!slide) return;
+
+        busy = true;
+
+        showStatus(
+            "[ERROR] NETWORK UNAVAILABLE",
+            "#ff1744"
+        );
+
+        slide.classList.add("signal-lost");
+
+        const changed = [];
+
+        if (!reducedMotion) {
+
+            slide.querySelectorAll(
+                "h1 .terminal-char"
+            ).forEach(char => {
+
+                if (
+                    Math.random() < 0.45 &&
+                    getComputedStyle(char).visibility !== "hidden"
+                ) {
+
+                    changed.push({
+                        element: char,
+                        original: char.textContent
+                    });
+
+                    char.textContent = symbols[
+                        Math.floor(Math.random() * symbols.length)
+                    ];
+
+                }
+
+            });
+
+        }
+
+        setTimeout(() => {
+
+            changed.forEach(item => {
+
+                item.element.textContent = item.original;
+
+            });
+
+            showStatus(
+                "[~] RECONNECTING...",
+                "#ffe45c"
+            );
+
+        }, 350);
+
+        setTimeout(() => {
+
+            slide.classList.remove("signal-lost");
+
+            showStatus(
+                "[OK] CONNECTION RESTORED",
+                "#00ff88"
+            );
+
+        }, 1000);
+
+        setTimeout(() => {
+
+            status.classList.remove("visible");
+
+            busy = false;
+
+        }, 2300);
+
+    }
+
+    let previousSlide = document.querySelector(".slide.active");
+
+    const observer = new MutationObserver(() => {
+
+        const current = document.querySelector(".slide.active");
+
+        if (current && current !== previousSlide) {
+
+            previousSlide = current;
+
+            setTimeout(glitch, 900);
+
+        }
+
+    });
+
+    document.querySelectorAll(".slide").forEach(slide => {
+
+        observer.observe(slide, {
+            attributes: true,
+            attributeFilter: ["class"]
+        });
+
+    });
+
+    setTimeout(glitch, 1000);
+
+    setInterval(glitch, 6500);
+
+})();
+
+</script>
+
+<!-- REAL-GLITCH-END -->
+<!-- FINAL-404-START -->
+
+<style>
+
+.slide.final-disconnect {
+
+    animation: finalDisconnect 2s ease-in-out forwards !important;
+
+}
+
+@keyframes finalDisconnect {
+
+    0% {
+        opacity: 1;
+        filter: none;
+    }
+
+    25% {
+        filter: grayscale(1);
+        transform: translateX(5px);
+    }
+
+    45% {
+        filter: grayscale(1);
+        transform: translateX(-5px);
+        opacity: 0.85;
+    }
+
+    70% {
+        filter: grayscale(1);
+        opacity: 0.5;
+        transform: scale(0.98);
+    }
+
+    100% {
+        opacity: 0;
+        filter: grayscale(1);
+        transform: scale(0.96);
+    }
+
+}
+
+#finalError {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 999999;
+
+    background: rgba(0, 5, 2, 0.98);
+
+    display: none;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-direction: column;
+
+    text-align: center;
+
+    padding: 25px;
+
+    font-family: Consolas, monospace;
+
+}
+
+#finalError.active {
+
+    display: flex;
+
+    animation: errorOpen 0.4s ease-out;
+
+}
+
+@keyframes errorOpen {
+
+    from {
+        opacity: 0;
+        transform: scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+}
+
+.error-code {
+
+    font-size: clamp(110px, 18vw, 260px);
+
+    font-weight: 900;
+
+    line-height: 1;
+
+    color: #ff1744;
+
+    text-shadow:
+        -5px 0 #00ffff,
+        5px 0 #ff1744,
+        0 0 35px #ff1744;
+
+}
+
+.error-title {
+
+    font-size: clamp(24px, 4vw, 55px);
+
+    font-weight: 900;
+
+    color: #00ff88;
+
+    margin: 25px 0;
+
+    text-shadow: 0 0 15px #00ff88;
+
+}
+
+.error-message {
+
+    font-size: clamp(18px, 2vw, 25px);
+
+    font-weight: 900;
+
+    color: #ff1744;
+
+}
+
+#closeCounter {
+
+    margin-top: 35px;
+
+    font-size: 24px;
+
+    color: #38bdf8;
+
+    font-weight: 900;
+
+}
+
+.shutdown-track {
+
+    width: min(600px, 90vw);
+
+    height: 8px;
+
+    margin-top: 25px;
+
+    border: 1px solid #00ff88;
+
+    background: #052012;
+
+}
+
+#shutdownProgress {
+
+    height: 100%;
+
+    background: #00ff88;
+
+    width: 100%;
+
+    box-shadow: 0 0 20px #00ff88;
+
+    transition: width 1s linear;
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .slide.final-disconnect,
+    #finalError.active {
+
+        animation: none !important;
+
+    }
+
+}
+
+</style>
+
+<div id="finalError">
+
+    <div class="error-message">
+        [ CONNECTION TERMINATED ]
+    </div>
+
+    <div class="error-code">404</div>
+
+    <div class="error-title">
+        NETWORK UNAVAILABLE
+    </div>
+
+    <div class="error-message">
+        &#1057;&#1040;&#1049;&#1058;
+        &#1053;&#1045;&#1044;&#1054;&#1057;&#1058;&#1059;&#1055;&#1045;&#1053;
+    </div>
+
+    <div id="closeCounter">
+        SESSION CLOSED IN 07 SEC
+    </div>
+
+    <div class="shutdown-track">
+
+        <div id="shutdownProgress"></div>
+
+    </div>
+
+</div>
+
+<script>
+
+(() => {
+
+    const slides = Array.from(
+        document.querySelectorAll(".slide")
+    );
+
+    const finalSlide = slides[slides.length - 1];
+
+    const error = document.getElementById("finalError");
+
+    const counter = document.getElementById("closeCounter");
+
+    const progress = document.getElementById("shutdownProgress");
+
+    let started = false;
+    let delayTimer;
+    let effectTimer;
+
+    function show404() {
+
+        error.classList.add("active");
+
+        let seconds = 7;
+
+        counter.textContent =
+            "SESSION CLOSED IN 07 SEC";
+
+        progress.style.width = "100%";
+
+        const timer = setInterval(() => {
+
+            seconds--;
+
+            counter.textContent =
+                "SESSION CLOSED IN " +
+                String(seconds).padStart(2, "0") +
+                " SEC";
+
+            progress.style.width =
+                (seconds / 7 * 100) + "%";
+
+            if (seconds <= 0) {
+
+                clearInterval(timer);
+
+                counter.textContent = "[ SESSION CLOSED ]";
+
+                window.close();
+
+                setTimeout(() => {
+
+                    window.location.replace("about:blank");
+
+                }, 300);
+
+            }
+
+        }, 1000);
+
+    }
+
+    function checkFinal() {
+
+        if (!finalSlide.classList.contains("active")) {
+
+            clearTimeout(delayTimer);
+            clearTimeout(effectTimer);
+
+            if (finalSlide.classList.contains("final-disconnect")) {
+        if (finalSlide.classList.contains("final-disconnect")) {
+        finalSlide.classList.remove("final-disconnect");
+    }
+    }
+
+            started = false;
+
+            return;
+
+        }
+
+        if (started) return;
+
+        started = true;
+
+        delayTimer = setTimeout(() => {
+
+            finalSlide.classList.add("final-disconnect");
+
+            effectTimer = setTimeout(show404, 2000);
+
+        }, 3500);
+
+    }
+
+    const observer = new MutationObserver(checkFinal);
+
+    observer.observe(finalSlide, {
+
+        attributes: true,
+
+        attributeFilter: ["class"]
+
+    });
+
+    checkFinal();
+
+})();
+
+</script>
+
+<!-- FINAL-404-END -->
+<!-- FINAL-CORRUPTION-START -->
+
+<style>
+
+.slide.final-disconnect {
+
+    animation: corruptionExit 2s linear forwards !important;
+
+}
+
+@keyframes corruptionExit {
+
+    0%, 25% {
+
+        opacity: 1;
+
+        transform: translate(0);
+
+    }
+
+    40% {
+
+        opacity: 1;
+
+        transform: translateX(-5px) skewX(2deg);
+
+        filter:
+            drop-shadow(4px 0 #ff1744)
+            drop-shadow(-4px 0 #00ffff);
+
+    }
+
+    65% {
+
+        opacity: 0.95;
+
+        transform: translateX(4px) skewX(-2deg);
+
+        filter: grayscale(0.7);
+
+    }
+
+    85% {
+
+        opacity: 0.65;
+
+        transform: translateX(-3px);
+
+    }
+
+    100% {
+
+        opacity: 0;
+
+        transform: scale(0.96);
+
+    }
+
+}
+
+.final-disconnect .terminal-char[data-corrupt] {
+
+    position: relative;
+
+    color: transparent !important;
+
+    text-shadow: none !important;
+
+    -webkit-text-stroke: 0 !important;
+
+}
+
+.final-disconnect .terminal-char[data-corrupt]::before {
+
+    content: attr(data-corrupt);
+
+    position: absolute;
+
+    left: 0;
+
+    top: 0;
+
+    color: var(--corrupt-color, #ff1744);
+
+    font: inherit;
+
+    text-shadow:
+        0 0 8px currentColor,
+        0 0 15px currentColor;
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .slide.final-disconnect {
+
+        animation: none !important;
+
+    }
+
+}
+
+</style>
+
+<script>
+
+(() => {
+
+    const slides = document.querySelectorAll(".slide");
+
+    const finalSlide = slides[slides.length - 1];
+
+    if (!finalSlide) return;
+
+    const symbols = "01#$%?@<>/";
+
+    const colors = [
+        "#ff1744",
+        "#00ff88",
+        "#38bdf8",
+        "#ffe45c"
+    ];
+
+    let running = false;
+
+    let frame = 0;
+
+    function reset() {
+
+        cancelAnimationFrame(frame);
+
+        finalSlide.querySelectorAll(
+            "[data-corrupt]"
+        ).forEach(char => {
+
+            char.removeAttribute("data-corrupt");
+
+            char.style.removeProperty("--corrupt-color");
+
+        });
+
+        running = false;
+
+    }
+
+    function corrupt() {
+
+        if (running) return;
+
+        running = true;
+
+        const chars = Array.from(
+            finalSlide.querySelectorAll(".terminal-char")
+        );
+
+        const order = [...chars].sort(
+            () => Math.random() - 0.5
+        );
+
+        const start = performance.now();
+
+        function animate(time) {
+
+            const elapsed = time - start;
+
+            const progress = Math.min(
+                elapsed / 1450,
+                1
+            );
+
+            const count = Math.floor(
+                order.length * progress
+            );
+
+            for (let i = 0; i < count; i++) {
+
+                const char = order[i];
+
+                const symbol = symbols[
+                    Math.floor(
+                        Math.random() * symbols.length
+                    )
+                ];
+
+                char.setAttribute(
+                    "data-corrupt",
+                    elapsed > 1650 ? " " : symbol
+                );
+
+                char.style.setProperty(
+                    "--corrupt-color",
+
+                    colors[
+                        Math.floor(
+                            Math.random() * colors.length
+                        )
+                    ]
+                );
+
+            }
+
+            if (
+                elapsed < 1950 &&
+                finalSlide.classList.contains(
+                    "final-disconnect"
+                )
+            ) {
+
+                frame = requestAnimationFrame(animate);
+
+            }
+
+        }
+
+        frame = requestAnimationFrame(animate);
+
+    }
+
+    const observer = new MutationObserver(() => {
+
+        if (
+            finalSlide.classList.contains("final-disconnect")
+        ) {
+
+            if (
+                !matchMedia(
+                    "(prefers-reduced-motion: reduce)"
+                ).matches
+            ) {
+                corrupt();
+            }
+
+        } else {
+
+            reset();
+
+        }
+
+    });
+
+    observer.observe(finalSlide, {
+
+        attributes: true,
+
+        attributeFilter: ["class"]
+
+    });
+
+})();
+
+</script>
+
+<!-- FINAL-CORRUPTION-END -->
+</body></html>
